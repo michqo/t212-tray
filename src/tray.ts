@@ -2,33 +2,12 @@ import * as os from "os";
 import { spawn } from "child_process";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import type { AccountInfo } from "./types.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const OPEN_TRADING212_URL = "https://app.trading212.com/";
-
-// systray2 types are a mess, just use what we need
-interface Cash {
-  availableToTrade: number;
-  inPies: number;
-  reservedForOrders: number;
-}
-
-interface Investments {
-  currentValue: number;
-  realizedProfitLoss: number;
-  totalCost: number;
-  unrealizedProfitLoss: number;
-}
-
-interface AccountInfo {
-  cash: Cash;
-  currency: string;
-  id: number;
-  investments: Investments;
-  totalValue: number;
-}
 
 function getIconPath(isUp: boolean): string {
   const platform = os.platform();

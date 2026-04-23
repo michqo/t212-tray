@@ -1,28 +1,18 @@
 import * as https from "https";
-import { config, API_TIMEOUT_MS } from "./config.js";
+import { config, API_TIMEOUT_MS, TESTING_MODE } from "./config.js";
+import { fetchMockAccountInfo } from "./mock-api.js";
+import type { AccountInfo } from "./types.js";
 
-interface Cash {
-  availableToTrade: number;
-  inPies: number;
-  reservedForOrders: number;
-}
-
-interface Investments {
-  currentValue: number;
-  realizedProfitLoss: number;
-  totalCost: number;
-  unrealizedProfitLoss: number;
-}
-
-interface AccountInfo {
-  cash: Cash;
-  currency: string;
-  id: number;
-  investments: Investments;
-  totalValue: number;
-}
+export type { AccountInfo } from "./types.js";
 
 export function fetchAccountInfo(): Promise<AccountInfo | null> {
+  if (TESTING_MODE) {
+    return fetchMockAccountInfo();
+  }
+  return fetchLiveAccountInfo();
+}
+
+function fetchLiveAccountInfo(): Promise<AccountInfo | null> {
   return new Promise((resolve, reject) => {
     const options: https.RequestOptions = {
       hostname: config.baseUrl,
