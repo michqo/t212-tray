@@ -34,6 +34,12 @@ npm run dev
 
 The icon appears in your system tray and updates automatically.
 
+## macOS Notification Center widget
+
+An optional, standalone SwiftUI widget lives in [`widget/`](./widget). It is
+independent of this Node.js app (own credentials, own Keychain entry). See
+[`widget/README.md`](./widget/README.md) for build instructions.
+
 ## License
 
 MIT

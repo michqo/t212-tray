@@ -29,3 +29,12 @@ tmp/
 temp/
 *.tmp
 *.local.json
+
+# macOS widget (Xcode artifacts; project is generated via XcodeGen)
+widget/*.xcodeproj/
+widget/*.xcworkspace/
+widget/build/
+widget/DerivedData/
+widget/.build/
+widget/**/xcuserdata/
+widget/**/*.xcuserstate

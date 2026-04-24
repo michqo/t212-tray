@@ -1,0 +1,61 @@
+name: T212Widget
+options:
+  bundleIdPrefix: com.michqo.t212
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "2X73H29AB4"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  T212Companion:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Shared
+      - path: T212Companion
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.michqo.t212.companion
+        PRODUCT_NAME: Trading212
+        INFOPLIST_KEY_CFBundleDisplayName: Trading212
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: T212Companion/T212Companion.entitlements
+    dependencies:
+      - target: T212WidgetExtension
+  T212WidgetExtension:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Shared
+      - path: T212WidgetExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.michqo.t212.companion.widget
+        PRODUCT_NAME: T212WidgetExtension
+        INFOPLIST_FILE: T212WidgetExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: T212WidgetExtension/T212WidgetExtension.entitlements
+        SKIP_INSTALL: YES
+  T212WidgetTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Shared
+      - path: Tests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.michqo.t212.widget.tests
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - sdk: Security.framework
